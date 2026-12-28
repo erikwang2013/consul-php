@@ -43,6 +43,7 @@ final class Response implements ResponseInterface
         $this->reasonPhrase = $reason ?? self::REASON_PHRASES[$status] ?? '';
 
         foreach ($headers as $name => $value) {
+            self::assertHeaderValue((string) $name, $value);
             $this->headers[strtolower((string) $name)] = [(string) $name, self::normalizeValue($value)];
         }
     }

@@ -23,13 +23,13 @@ class Kv
 
     public function get(string $key, array $options = []): ?array
     {
-        if (isset($options['raw'])) {
+        if (Boolean::isTrue($options['raw'] ?? false)) {
             $raw = $this->transport->getRaw('/v1/kv/' . $this->encodeKey($key), $this->buildQuery($options));
             return ['body' => $raw];
         }
         $query = $this->buildQuery($options);
         $result = $this->transport->get('/v1/kv/' . $this->encodeKey($key), $query);
-        return !empty($result) ? $result[0] : null;
+        return isset($result[0]) && is_array($result[0]) ? $result[0] : null;
     }
 
     public function all(string $prefix = '', array $options = []): array
@@ -75,6 +75,9 @@ class Kv
     public function decodeValue(array $item): string
     {
         $raw = $item['Value'] ?? '';
+        if (!is_string($raw)) {
+            return '';
+        }
         $decoded = base64_decode($raw, true);
         return $decoded !== false ? $decoded : $raw;
     }
@@ -91,7 +94,7 @@ class Kv
             }
         }
 
-        if (isset($options['raw'])) {
+        if (Boolean::isTrue($options['raw'] ?? false)) {
             $query['raw'] = 'true';
         }
         return $query;

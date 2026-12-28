@@ -103,7 +103,11 @@ class ConsulClient
     ) {
         $baseUri = $config['base_uri'] ?? 'http://127.0.0.1:8500';
         $token = $config['token'] ?? null;
-        $this->cacheTtl = $config['cache']['ttl'] ?? null;
+        $cacheTtl = is_array($config['cache'] ?? null) ? ($config['cache']['ttl'] ?? null) : null;
+        if ($cacheTtl !== null && !is_numeric($cacheTtl)) {
+            throw new InvalidArgumentException('config.cache.ttl 必须为数字');
+        }
+        $this->cacheTtl = $cacheTtl !== null ? (int) $cacheTtl : null;
 
         if ($httpClient === null) {
             $httpClient = $this->discoverHttpClient($config['timeout'] ?? []);

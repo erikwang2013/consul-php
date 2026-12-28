@@ -50,7 +50,8 @@ class Discovery
         $opts = $options;
         unset($opts['index'], $opts['wait']);
         if (!empty($opts)) {
-            $cacheKey .= '.' . md5(json_encode($opts));
+            $encoded = json_encode($opts);
+            $cacheKey .= '.' . md5($encoded === false ? serialize($opts) : $encoded);
         }
 
         if ($this->cache && !isset($options['index']) && !isset($options['wait'])) {

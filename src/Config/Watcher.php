@@ -98,7 +98,8 @@ class Watcher
                     }
                 } catch (NotFoundException) {
                     // 前缀下已无任何键（真的被删空）→ 这才是"从有到无"的变更
-                    $pollSuccesses++;
+                    // 空前缀不回切阻塞查询：404 的阻塞查询会立即返回，避免空转
+                    $pollSuccesses = 0;
                     if ($lastSnapshot !== null && $lastSnapshot !== []) {
                         $lastSnapshot = [];
                         $this->notify([]);
@@ -126,6 +127,14 @@ class Watcher
                     $index = (int) ($headers['x-consul-index'] ?? $index);
                     $result = $response['body'];
                     $this->blockingFailures = 0;
+                } catch (NotFoundException) {
+                    // 前缀下暂无键时 Consul 对阻塞查询直接回 404：正常状态不是故障。
+                    // 404 响应取不到 X-Consul-Index，用旧 index 继续阻塞会立即返回形成忙等，
+                    // 因此退回轮询等键出现（轮询分支里空前缀不计入恢复计数）。
+                    $this->blockingFailures = 0;
+                    $usePolling = true;
+                    $pollSuccesses = 0;
+                    continue;
                 } catch (Throwable $e) {
                     $this->blockingFailures++;
                     $this->logger->warning("Watcher blocking query failed for {$this->prefix} (连续 {$this->blockingFailures} 次), falling back to polling: " . $e->getMessage());

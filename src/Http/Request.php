@@ -37,6 +37,7 @@ final class Request implements RequestInterface
         $this->body = $body instanceof StreamInterface ? $body : new Stream((string) $body);
 
         foreach ($headers as $name => $value) {
+            self::assertHeaderValue((string) $name, $value);
             $this->headers[strtolower((string) $name)] = [(string) $name, self::normalizeValue($value)];
         }
     }

@@ -51,7 +51,11 @@ class ConfigCenter
             return $default;
         }
 
-        $decoded = base64_decode($result['Value'] ?? '', true);
+        $raw = $result['Value'] ?? '';
+        if (!is_string($raw)) {
+            return $default;
+        }
+        $decoded = base64_decode($raw, true);
         if ($decoded === false) {
             return $default;
         }
@@ -85,7 +89,14 @@ class ConfigCenter
         $config = [];
 
         foreach ($result as $item) {
-            $config[$item['Key'] ?? ''] = $this->kv->decodeValue($item);
+            if (!is_array($item)) {
+                continue;
+            }
+            $key = $item['Key'] ?? '';
+            if (!is_string($key)) {
+                continue;
+            }
+            $config[$key] = $this->kv->decodeValue($item);
         }
 
         if ($this->cache) {
