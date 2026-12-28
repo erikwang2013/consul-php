@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · aucune dépendance à un framework
 | **Intégration ThinkPHP** | voir ci-dessous « ThinkPHP » |
 | **Intégration Yii2** | voir ci-dessous « Yii2 » |
 | **Intégration Yii3** | voir ci-dessous « Yii3 » |
-| **Document de conception** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # Conception fonctionnelle
 │   │   └── lifecycle.svg            # Cycle de vie
 │   ├── i18n/                        # README en 12 langues et schémas localisés (en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id)
-│   ├── superpowers/specs/           # Documents de conception
-│   ├── superpowers/plans/           # Plans d'implémentation
 │   └── reports/                     # Rapports de couverture et de tests
 ├── scripts/i18n-svg.php             # Générateur de ressources multilingues (extract / build / verify)
 ├── scripts/pet.php                  # Entrée composer pet : invoquer la mascotte dans le terminal

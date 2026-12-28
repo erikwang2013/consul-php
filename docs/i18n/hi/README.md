@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · शून्य फ़्रेमव�
 | **ThinkPHP एकीकरण** | नीचे देखें ThinkPHP |
 | **Yii2 एकीकरण** | नीचे देखें [Yii2](#yii2) |
 | **Yii3 एकीकरण** | नीचे देखें [Yii3](#yii3) |
-| **डिज़ाइन दस्तावेज़** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # फ़ीचर डिज़ाइन
 │   │   └── lifecycle.svg            # जीवनचक्र
 │   ├── i18n/                        # en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id
-│   ├── superpowers/specs/           # डिज़ाइन दस्तावेज़
-│   ├── superpowers/plans/           # कार्यान्वयन योजना
 │   └── reports/                     # कवरेज रिपोर्ट और टेस्ट रिपोर्ट
 ├── scripts/i18n-svg.php             # बहुभाषी संसाधन जनरेटर (extract / build / verify)
 ├── scripts/pet.php                  # composer pet एंट्री: टर्मिनल में पालतू को बुलाएँ

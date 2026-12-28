@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · ядро без зависимосте
 | **Интеграция с ThinkPHP** | см. раздел **ThinkPHP** ниже |
 | **Интеграция с Yii2** | см. раздел **[Yii2](#yii2)** ниже |
 | **Интеграция с Yii3** | см. раздел **[Yii3](#yii3)** ниже |
-| **Проектная документация** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # дизайн возможностей
 │   │   └── lifecycle.svg            # жизненные циклы
 │   ├── i18n/                        # en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id
-│   ├── superpowers/specs/           # проектная документация
-│   ├── superpowers/plans/           # план реализации
 │   └── reports/                     # отчёты о покрытии и тестировании
 ├── scripts/i18n-svg.php             # i18n build / verify
 ├── scripts/pet.php                  # вход composer pet: вызывает питомца в терминале

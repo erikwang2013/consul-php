@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · フレームワーク非依存
 | **ThinkPHP 連携** | 下の [ThinkPHP](#thinkphp) を参照 |
 | **Yii2 連携** | 下の [Yii2](#yii2) を参照 |
 | **Yii3 連携** | 下の [Yii3](#yii3) を参照 |
-| **設計ドキュメント** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # 機能設計
 │   │   └── lifecycle.svg            # ライフサイクル
 │   ├── i18n/                        # 12 言語の README とローカライズ済み画像（en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id）
-│   ├── superpowers/specs/           # 設計ドキュメント
-│   ├── superpowers/plans/           # 実装計画
 │   └── reports/                     # カバレッジレポートとテストレポート
 ├── scripts/i18n-svg.php             # 多言語リソースの生成ツール（extract / build / verify）
 ├── scripts/pet.php                  # composer pet の入口：ターミナルでプロジェクトのペットを呼び出す

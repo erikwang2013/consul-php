@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · ফ্রেমওয়ার্ক �
 | **ThinkPHP ইন্টিগ্রেশন** | নিচে দেখুন ThinkPHP |
 | **Yii2 ইন্টিগ্রেশন** | নিচে দেখুন Yii2 |
 | **Yii3 ইন্টিগ্রেশন** | নিচে দেখুন Yii3 |
-| **ডিজাইন ডকুমেন্ট** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # ফিচার ডিজাইন
 │   │   └── lifecycle.svg            # লাইফসাইকেল
 │   ├── i18n/                        # en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id
-│   ├── superpowers/specs/           # ডিজাইন ডকুমেন্ট
-│   ├── superpowers/plans/           # ইমপ্লিমেন্টেশন প্ল্যান
 │   └── reports/                     # কভারেজ রিপোর্ট ও টেস্ট রিপোর্ট
 ├── scripts/i18n-svg.php             # i18n build / verify
 ├── scripts/pet.php                  # composer pet এন্ট্রি: টার্মিনালে প্রজেক্টের পেট ডেকে আনা
