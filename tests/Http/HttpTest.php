@@ -162,4 +162,18 @@ class HttpTest extends TestCase
         $this->assertFalse($request->hasHeader('Host'));
         $this->assertSame('/v1/status/leader', (string) $request->getUri());
     }
+
+    public function testRequestConstructorRejectsHeaderInjection(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        new Request('GET', 'http://consul.local', ['X-Test' => "bad\r\nInjected: 1"]);
+    }
+
+    public function testResponseConstructorRejectsHeaderInjection(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        new Response(200, ['X-Test' => "bad\r\nInjected: 1"]);
+    }
 }

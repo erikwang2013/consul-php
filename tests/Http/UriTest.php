@@ -81,4 +81,27 @@ class UriTest extends TestCase
         $this->assertSame('http://consul.local:8500/v1/kv#frag', (string) $uri->withFragment('#frag'));
         $this->assertSame('', $uri->getFragment());
     }
+
+    public function testWithPortRejectsOutOfRangePorts(): void
+    {
+        $uri = new Uri('http://consul.local/v1/kv');
+        foreach ([0, -1, 65536] as $port) {
+            try {
+                $uri->withPort($port);
+                $this->fail("withPort({$port}) 应当抛出 InvalidArgumentException");
+            } catch (\InvalidArgumentException $e) {
+                $this->assertStringContainsString('非法的端口', $e->getMessage());
+            }
+        }
+        $this->assertSame(1, $uri->withPort(1)->getPort());
+        $this->assertSame(65535, $uri->withPort(65535)->getPort());
+    }
+
+    public function testConstructorRejectsZeroPort(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('非法的端口');
+
+        new Uri('http://consul.local:0/v1/kv');
+    }
 }

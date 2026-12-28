@@ -406,4 +406,14 @@ class HealthTest extends TestCase
 
         $this->assertSame([], $this->health->node('node1', ['stale' => 'false', 'consistent' => 'off']));
     }
+
+    public function testPartitionOptionIsForwarded(): void
+    {
+        $this->transport->expects($this->once())
+            ->method('get')
+            ->with('/v1/health/service/web', ['partition' => 'p1'])
+            ->willReturn([]);
+
+        $this->assertSame([], $this->health->service('web', ['partition' => 'p1']));
+    }
 }

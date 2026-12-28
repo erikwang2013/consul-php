@@ -514,4 +514,14 @@ class CatalogTest extends TestCase
 
         $this->assertSame([], $this->catalog->gatewayServices('my gw/1'));
     }
+
+    public function testPartitionOptionIsForwarded(): void
+    {
+        $this->transport->expects($this->once())
+            ->method('get')
+            ->with('/v1/catalog/nodes', ['partition' => 'p1'])
+            ->willReturn([]);
+
+        $this->assertSame([], $this->catalog->nodes(['partition' => 'p1']));
+    }
 }

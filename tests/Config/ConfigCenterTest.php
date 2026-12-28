@@ -260,4 +260,26 @@ class ConfigCenterTest extends TestCase
 
         $this->assertInstanceOf(Watcher::class, $config->watch('app/'));
     }
+
+    public function testGetReturnsDefaultWhenValueIsNotString(): void
+    {
+        $this->kv->method('get')
+            ->with('app/broken')
+            ->willReturn(['Key' => 'app/broken', 'Value' => ['x']]);
+
+        $this->assertSame('fallback', $this->config->get('app/broken', 'fallback'));
+    }
+
+    public function testNamespaceSkipsMalformedEntries(): void
+    {
+        $this->kv->method('all')
+            ->with('app/')
+            ->willReturn([
+                'garbage',
+                ['Key' => ['bad'], 'Value' => base64_encode('x')],
+                ['Key' => 'app/ok', 'Value' => base64_encode('1')],
+            ]);
+
+        $this->assertSame(['app/ok' => '1'], $this->config->namespace('app/'));
+    }
 }

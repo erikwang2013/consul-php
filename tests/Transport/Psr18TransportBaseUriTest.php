@@ -121,4 +121,20 @@ class Psr18TransportBaseUriTest extends TestCase
 
         $this->transport("http://consul.local\r\nX-Injected: 1");
     }
+
+    public function testBaseUriWithQueryStringIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('查询串或片段');
+
+        $this->transport('http://consul.local:8500?dc=dc1');
+    }
+
+    public function testBaseUriWithFragmentIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('查询串或片段');
+
+        $this->transport('http://consul.local:8500#frag');
+    }
 }
