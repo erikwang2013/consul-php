@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · zero framework dependencies
 | **How to use** | `composer require erikwang2013/consul-php` — zero framework dependencies in the core package, framework adapters built in and auto-discovered |
 | **Supported frameworks** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— identical API, only the way you obtain `$client` differs |
 | **Dependencies** | Only PSR interfaces (PSR-18/17/16/14/3); the HTTP client, cache, logger and event dispatcher are all replaceable |
-| **Quality** | PHP 8.0 – 8.4 · 594 unit tests · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **Quality** | PHP 8.0 – 8.4 · 615 unit tests · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### Key features
 
@@ -633,7 +633,7 @@ Keys supported by `config`:
 
 | Key | Default | Description |
 |---|---|---|
-| `base_uri` | `http://127.0.0.1:8500` | `http://` is prepended automatically when the scheme is missing (so a value copied out of an environment variable, such as `127.0.0.1:8500`, works as is) |
+| `base_uri` | `http://127.0.0.1:8500` | `http://` is prepended automatically when the scheme is missing (so a value copied out of an environment variable, such as `127.0.0.1:8500`, works as is); only `http://` and `https://` are accepted |
 | `token` | — | ACL Token, injected as `X-Consul-Token` |
 | `allow_insecure` | `false` | Allow the token over plaintext HTTP to a non-loopback host (refused by default; trusted networks only) |
 | `cache.enable` / `cache.ttl` | `false` / none | Works together with the injected PSR-16 cache and applies to `Discovery::healthyInstances()` and `ConfigCenter::get()` (`cache.enable` is only read by the framework adapters; with manual construction, injecting a cache is enough) |
