@@ -53,6 +53,10 @@ class Psr18Transport implements TransportInterface
         $this->retries = max(0, $retries);
         $this->retryDelayMs = max(0, $retryDelayMs);
 
+        if ($token !== null && preg_match('/[\x00-\x1F\x7F]/', $token) === 1) {
+            throw new InvalidArgumentException('X-Consul-Token 不能包含控制字符');
+        }
+
         // Token 是等价于密码的凭据：远程明文 HTTP 上会整段暴露，默认拒绝，确需时显式放行
         if ($token !== null && $token !== '' && !$allowInsecure && !self::isSecureTokenUri($this->baseUri)) {
             throw new InvalidArgumentException(
@@ -83,9 +87,17 @@ class Psr18Transport implements TransportInterface
         if ($baseUri === '') {
             throw new InvalidArgumentException('Consul base_uri 不能为空');
         }
+        if (preg_match('/[\x00-\x1F\x7F]/', $baseUri) === 1) {
+            throw new InvalidArgumentException('Consul base_uri 不能包含控制字符');
+        }
 
         if (preg_match('#^[a-z][a-z0-9+.-]*://#i', $baseUri) !== 1) {
             $baseUri = 'http://' . $baseUri;
+        }
+
+        $scheme = strtolower((string) parse_url($baseUri, PHP_URL_SCHEME));
+        if (!in_array($scheme, ['http', 'https'], true)) {
+            throw new InvalidArgumentException("Consul base_uri 只支持 http/https：{$baseUri}");
         }
 
         return rtrim($baseUri, '/');

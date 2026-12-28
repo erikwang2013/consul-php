@@ -116,6 +116,11 @@ final class CurlClient implements ClientInterface
             $curlOptions[CURLOPT_TIMEOUT_MS] = (int) round($this->timeout * 1000);
         }
 
+        // 只允许 HTTP(S)，防止误传 file:// / gopher:// 等协议读本机文件
+        if (\defined('CURLOPT_PROTOCOLS') && \defined('CURLPROTO_HTTP') && \defined('CURLPROTO_HTTPS')) {
+            $curlOptions[CURLOPT_PROTOCOLS] = CURLPROTO_HTTP | CURLPROTO_HTTPS;
+        }
+
         // 复用连接与 DNS 缓存：每个请求仍用独立句柄（协程下不会互相踩），
         // 只共享 libcurl 的连接池，省掉重复的 TCP/TLS 握手
         $share = $this->shareHandle();
@@ -125,14 +130,10 @@ final class CurlClient implements ClientInterface
 
         curl_setopt_array($handle, $curlOptions + $this->options);
 
-        try {
-            $ok = curl_exec($handle);
-            $errno = curl_errno($handle);
-            $error = curl_error($handle);
-            $code = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
-        } finally {
-            curl_close($handle);
-        }
+        $ok = curl_exec($handle);
+        $errno = curl_errno($handle);
+        $error = curl_error($handle);
+        $code = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
 
         if ($ok === false || $errno !== 0) {
             throw new NetworkException(

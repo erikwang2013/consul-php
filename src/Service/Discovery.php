@@ -45,11 +45,12 @@ class Discovery
 
     public function healthyInstances(string $service, array $options = []): array
     {
-        $cacheKey = "consul:discovery:{$service}";
+        // PSR-16 保留 `{}()/\@:`，服务名/选项拼进缓存键前必须编码
+        $cacheKey = 'consul.discovery.' . rawurlencode($service);
         $opts = $options;
         unset($opts['index'], $opts['wait']);
         if (!empty($opts)) {
-            $cacheKey .= ':' . md5(json_encode($opts));
+            $cacheKey .= '.' . md5(json_encode($opts));
         }
 
         if ($this->cache && !isset($options['index']) && !isset($options['wait'])) {
@@ -93,7 +94,8 @@ class Discovery
                     'wait'    => $wait,
                 ]);
 
-                $index = (int) ($response['headers']['X-Consul-Index'] ?? $index);
+                $headers = array_change_key_case($response['headers'] ?? [], CASE_LOWER);
+                $index = (int) ($headers['x-consul-index'] ?? $index);
 
                 $instances = $this->normalizeInstances($response['body']);
 
@@ -121,7 +123,7 @@ class Discovery
         return array_map(function ($entry) {
             return [
                 'node'    => $entry['Node']['Node'] ?? '',
-                'address' => $entry['Service']['Address'] ?: ($entry['Node']['Address'] ?? ''),
+                'address' => ($entry['Service']['Address'] ?? '') ?: ($entry['Node']['Address'] ?? ''),
                 'port'    => $entry['Service']['Port'] ?? 0,
                 'service' => $entry['Service']['Service'] ?? '',
                 'id'      => $entry['Service']['ID'] ?? '',

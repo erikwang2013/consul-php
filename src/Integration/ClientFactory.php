@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Erikwang2013\Consul\Integration;
 
 use Erikwang2013\Consul\Client\ConsulClient;
+use Erikwang2013\Consul\Support\Boolean;
 
 final class ClientFactory
 {
@@ -23,7 +24,7 @@ final class ClientFactory
             $requestFactory,
             $streamFactory,
             $logger,
-            ($config['cache']['enable'] ?? false) && $cache !== null ? $cache : null,
+            Boolean::isTrue($config['cache']['enable'] ?? false) && $cache !== null ? $cache : null,
             $dispatcher
         );
     }

@@ -29,6 +29,7 @@ use Erikwang2013\Consul\Http\RequestFactory as HttpRequestFactory;
 use Erikwang2013\Consul\Http\StreamFactory as HttpStreamFactory;
 use Erikwang2013\Consul\Service\Discovery;
 use Erikwang2013\Consul\Service\Registry;
+use Erikwang2013\Consul\Support\Boolean;
 use Erikwang2013\Consul\Transport\Psr18Transport;
 use Erikwang2013\Consul\Transport\TransportInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -123,7 +124,7 @@ class ConsulClient
             $logger,
             (int) ($config['retry']['times'] ?? 0),
             (int) ($config['retry']['delay_ms'] ?? 50),
-            (bool) ($config['allow_insecure'] ?? false)
+            Boolean::isTrue($config['allow_insecure'] ?? false)
         );
 
         $this->cache = $cache;

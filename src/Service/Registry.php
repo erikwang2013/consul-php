@@ -60,10 +60,6 @@ class Registry
             $payload['Check'] = [
                 'TTL' => $check['ttl'],
             ];
-            if (isset($check['deregister_critical_service_after'])) {
-                $payload['Check']['DeregisterCriticalServiceAfter'] =
-                    $check['deregister_critical_service_after'];
-            }
         } elseif (isset($check['http'])) {
             $payload['Check'] = [
                 'HTTP'     => $check['http'],
@@ -81,6 +77,10 @@ class Registry
             ];
         } else {
             throw new \InvalidArgumentException('Unsupported check type: must be one of ttl, http, tcp, grpc');
+        }
+
+        if (isset($check['deregister_critical_service_after'])) {
+            $payload['Check']['DeregisterCriticalServiceAfter'] = $check['deregister_critical_service_after'];
         }
 
         if (isset($check['timeout'])) {

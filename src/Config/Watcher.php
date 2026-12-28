@@ -122,7 +122,8 @@ class Watcher
                         'index'   => $index,
                         'wait'    => $wait,
                     ]);
-                    $index = (int) ($response['headers']['X-Consul-Index'] ?? $index);
+                    $headers = array_change_key_case($response['headers'] ?? [], CASE_LOWER);
+                    $index = (int) ($headers['x-consul-index'] ?? $index);
                     $result = $response['body'];
                     $this->blockingFailures = 0;
                 } catch (Throwable $e) {
