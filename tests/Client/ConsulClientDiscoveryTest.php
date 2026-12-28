@@ -53,7 +53,9 @@ class ConsulClientDiscoveryTest extends TestCase
             function read(object $object, string $property)
             {
                 $reflection = new \ReflectionProperty($object, $property);
-                $reflection->setAccessible(true);
+                if (\PHP_VERSION_ID < 80100) {
+                    $reflection->setAccessible(true);
+                }
 
                 return $reflection->getValue($object);
             }
@@ -82,7 +84,9 @@ class ConsulClientDiscoveryTest extends TestCase
         $client = (new \ReflectionClass(ConsulClient::class))->newInstanceWithoutConstructor();
 
         $discover = new ReflectionMethod($client, 'discover');
-        $discover->setAccessible(true);
+        if (\PHP_VERSION_ID < 80100) {
+            $discover->setAccessible(true);
+        }
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('No PSR-18 HTTP client found.');

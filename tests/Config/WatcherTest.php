@@ -111,6 +111,32 @@ class WatcherTest extends TestCase
         $this->assertSame(['app/x' => 'v2'], $changes[1]);
     }
 
+    public function testBlockingQueryReadsLowerCaseIndexHeader(): void
+    {
+        $transport = $this->createMock(TransportInterface::class);
+        $watcher = new Watcher(new Kv($transport), 'app/');
+
+        $queries = [];
+        $calls = 0;
+        $transport->method('getWithHeaders')->willReturnCallback(
+            function ($path, $query) use (&$queries, &$calls, $watcher) {
+                $queries[] = $query;
+                $calls++;
+                if ($calls === 2) {
+                    $watcher->stop();
+                }
+                return [
+                    'headers' => ['x-consul-index' => (string) (41 + $calls)],
+                    'body'    => [['Key' => 'app/x', 'Value' => base64_encode("v{$calls}")]],
+                ];
+            }
+        );
+
+        $watcher->start();
+
+        $this->assertSame(42, $queries[1]['index']);
+    }
+
     public function testBlockingFailureFallsBackToPollingThenResumesAfterFiveSuccesses(): void
     {
         $transport = $this->createMock(TransportInterface::class);

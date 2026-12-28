@@ -56,6 +56,22 @@ class DiscoveryTest extends TestCase
         $this->assertSame('10.0.1.1', $instances[0]['address']);
     }
 
+    public function testHealthyInstancesUsesNodeAddressWhenServiceAddressIsMissing(): void
+    {
+        $this->health->method('service')
+            ->with('user-service', ['passing' => 'true'])
+            ->willReturn([
+                [
+                    'Node'    => ['Node' => 'node1', 'Address' => '10.0.2.1'],
+                    'Service' => ['Service' => 'user-service', 'Port' => 8080],
+                ],
+            ]);
+
+        $instances = $this->discovery->healthyInstances('user-service');
+
+        $this->assertSame('10.0.2.1', $instances[0]['address']);
+    }
+
     public function testSelectInstance(): void
     {
         $this->health->method('service')
@@ -99,10 +115,21 @@ class DiscoveryTest extends TestCase
         $discovery->healthyInstances('user-service', ['dc' => 'dc2']);
 
         $this->assertSame(
-            ['consul:discovery:user-service:' . md5(json_encode(['dc' => 'dc1'])), 'consul:discovery:user-service:' . md5(json_encode(['dc' => 'dc2']))],
+            ['consul.discovery.user-service.' . md5(json_encode(['dc' => 'dc1'])), 'consul.discovery.user-service.' . md5(json_encode(['dc' => 'dc2']))],
             $cache->keys()
         );
-        $this->assertFalse($cache->has('consul:discovery:user-service'));
+        $this->assertFalse($cache->has('consul.discovery.user-service'));
+    }
+
+    public function testCacheKeyAvoidsPsr16ReservedCharacters(): void
+    {
+        $cache = new ArrayCache();
+        $discovery = new Discovery($this->health, $cache, 60);
+        $this->health->method('service')->willReturn([]);
+
+        $discovery->healthyInstances('svc:web/api@v1', ['dc' => 'dc:1']);
+
+        $this->assertSame(['consul.discovery.svc%3Aweb%2Fapi%40v1.' . md5(json_encode(['dc' => 'dc:1']))], $cache->keys());
     }
 
     public function testWithoutOptionsUsesPlainCacheKeyAndHits(): void
@@ -125,7 +152,7 @@ class DiscoveryTest extends TestCase
         $discovery->healthyInstances('user-service');
 
         $this->assertSame(1, $calls);
-        $this->assertSame(['consul:discovery:user-service'], $cache->keys());
+        $this->assertSame(['consul.discovery.user-service'], $cache->keys());
     }
 
     public function testHealthyInstancesWithIndexOptionSkipsCache(): void
@@ -209,6 +236,28 @@ class DiscoveryTest extends TestCase
         $this->assertSame(['passing' => 'true', 'index' => 0, 'wait' => '30s'], $queries[0][1]);
         $this->assertSame(42, $queries[1][1]['index']);
         $this->assertSame('10.0.0.1', $received[0][0]['address']);
+    }
+
+    public function testWatchReadsLowerCaseIndexHeader(): void
+    {
+        $transport = $this->createMock(TransportInterface::class);
+        $discovery = new Discovery(new Health($transport));
+
+        $queries = [];
+        $transport->method('getWithHeaders')->willReturnCallback(
+            function ($path, $query) use (&$queries, $discovery) {
+                $queries[] = $query;
+                if (count($queries) === 2) {
+                    $discovery->stop();
+                }
+                return ['headers' => ['x-consul-index' => (string) (41 + count($queries))], 'body' => []];
+            }
+        );
+
+        $discovery->watch('user-service', function () {
+        });
+
+        $this->assertSame(42, $queries[1]['index']);
     }
 
     public function testWatchErrorIsLoggedAndLoopContinues(): void

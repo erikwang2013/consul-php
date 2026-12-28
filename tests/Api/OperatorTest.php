@@ -131,6 +131,27 @@ class OperatorTest extends TestCase
         $this->assertSame([], $this->operator->keyring('list', ['relay-factor' => 3, 'local-only' => 'true']));
     }
 
+    public function testKeyringListNormalizesBooleanLocalOnlyTrue(): void
+    {
+        $this->transport->method('get')
+            ->with('/v1/operator/keyring', ['local-only' => 'true'])
+            ->willReturn([]);
+
+        $this->assertSame([], $this->operator->keyring('list', ['local-only' => true]));
+    }
+
+    public function testKeyringListOmitsLocalOnlyWhenFalse(): void
+    {
+        foreach ([false, 'false'] as $off) {
+            $transport = $this->createMock(TransportInterface::class);
+            $transport->method('get')
+                ->with('/v1/operator/keyring', ['relay-factor' => 2])
+                ->willReturn([]);
+
+            $this->assertSame([], (new Operator($transport))->keyring('list', ['relay-factor' => 2, 'local-only' => $off]));
+        }
+    }
+
     public function testKeyringInstall(): void
     {
         $this->transport->method('post')

@@ -38,11 +38,15 @@ class NativeFallbackTest extends TestCase
             $client = new ConsulClient(['base_uri' => 'http://127.0.0.1:8500']);
 
             $property = new \ReflectionProperty($client, 'transport');
-            $property->setAccessible(true);
+            if (\PHP_VERSION_ID < 80100) {
+                $property->setAccessible(true);
+            }
             $transport = $property->getValue($client);
 
             $transportProperty = new \ReflectionProperty($transport, 'httpClient');
-            $transportProperty->setAccessible(true);
+            if (\PHP_VERSION_ID < 80100) {
+                $transportProperty->setAccessible(true);
+            }
             $httpClient = $transportProperty->getValue($transport);
 
             echo get_class($httpClient), "\n";

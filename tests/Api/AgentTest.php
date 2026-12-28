@@ -36,6 +36,19 @@ class AgentTest extends TestCase
         $this->assertSame('node2', $this->agent->members(['wan' => true])[0]['Name']);
     }
 
+    public function testMembersWithWanFalseOmitsQuery(): void
+    {
+        foreach ([false, 'false', 0] as $off) {
+            $transport = $this->createMock(TransportInterface::class);
+            $transport->expects($this->once())
+                ->method('get')
+                ->with('/v1/agent/members', [])
+                ->willReturn([]);
+
+            $this->assertSame([], (new Agent($transport))->members(['wan' => $off]));
+        }
+    }
+
     public function testMembersPropagatesTransportError(): void
     {
         $this->transport->method('get')->willThrowException(new ClientException('down'));
