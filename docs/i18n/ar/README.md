@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · بلا اعتماد على أطر ال
 | **دمج ThinkPHP** | انظر قسم ThinkPHP أدناه |
 | **دمج Yii2** | انظر قسم Yii2 أدناه |
 | **دمج Yii3** | انظر قسم Yii3 أدناه |
-| **وثائق التصميم** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # تصميم الوظائف
 │   │   └── lifecycle.svg            # دورة الحياة
 │   ├── i18n/                        # en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id
-│   ├── superpowers/specs/           # وثائق التصميم
-│   ├── superpowers/plans/           # خطط التنفيذ
 │   └── reports/                     # تقارير التغطية وتقارير الاختبار
 ├── scripts/i18n-svg.php             # i18n build / verify
 ├── scripts/pet.php                  # مدخل composer pet: استدعاء حيوان المشروع من الطرفية

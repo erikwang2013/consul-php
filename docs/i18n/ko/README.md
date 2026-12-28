@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · 프레임워크 의존성 제로
 | **ThinkPHP 통합** | 아래 ThinkPHP 섹션 참고 |
 | **Yii2 통합** | 아래 [Yii2](#yii2) 섹션 참고 |
 | **Yii3 통합** | 아래 [Yii3](#yii3) 섹션 참고 |
-| **설계 문서** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # 기능 설계
 │   │   └── lifecycle.svg            # 라이프사이클
 │   ├── i18n/                        # en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id
-│   ├── superpowers/specs/           # 설계 문서
-│   ├── superpowers/plans/           # 구현 계획
 │   └── reports/                     # 커버리지 리포트와 테스트 리포트
 ├── scripts/i18n-svg.php             # i18n build / verify
 ├── scripts/pet.php                  # composer pet 진입점: 터미널에서 프로젝트 펫 소환

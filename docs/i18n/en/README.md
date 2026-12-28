@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · zero framework dependencies
 | **ThinkPHP integration** | see ThinkPHP below |
 | **Yii2 integration** | see [Yii2](#yii2) below |
 | **Yii3 integration** | see [Yii3](#yii3) below |
-| **Design document** | [design document](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # Feature design
 │   │   └── lifecycle.svg            # Lifecycle
 │   ├── i18n/                        # en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id
-│   ├── superpowers/specs/           # Design documents
-│   ├── superpowers/plans/           # Implementation plans
 │   └── reports/                     # Coverage and test reports
 ├── scripts/i18n-svg.php             # i18n resource generator (extract / build / verify)
 ├── scripts/pet.php                  # composer pet entry: summon the project pet in the terminal

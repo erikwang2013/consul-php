@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · Sin dependencias de frameworks
 | **Integración con ThinkPHP** | Ver más abajo [ThinkPHP](../../../README.md) |
 | **Integración con Yii2** | Ver más abajo [Yii2](../../../README.md#yii2) |
 | **Integración con Yii3** | Ver más abajo [Yii3](../../../README.md#yii3) |
-| **Documento de diseño** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # Diseño de funcionalidades
 │   │   └── lifecycle.svg            # Ciclo de vida
 │   ├── i18n/                        # en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id
-│   ├── superpowers/specs/           # Documentos de diseño
-│   ├── superpowers/plans/           # Planes de implementación
 │   └── reports/                     # Reportes de cobertura y de pruebas
 ├── scripts/i18n-svg.php             # i18n build / verify
 ├── scripts/pet.php                  # Entrada de composer pet: invoca la mascota del proyecto en la terminal

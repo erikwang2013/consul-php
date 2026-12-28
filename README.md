@@ -51,7 +51,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · 零框架依赖
 | **ThinkPHP 集成** | 见下方 [ThinkPHP](#thinkphp) |
 | **Yii2 集成** | 见下方 [Yii2](#yii2) |
 | **Yii3 集成** | 见下方 [Yii3](#yii3) |
-| **设计文档** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](docs/superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -114,9 +113,7 @@ consul-php/
 │   │   ├── architecture.svg         # 架构设计
 │   │   ├── features.svg             # 功能设计
 │   │   └── lifecycle.svg            # 生命周期
-│   ├── i18n/                        # 12 种语言 README 与本地化图（en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id）
-│   ├── superpowers/specs/           # 设计文档
-│   └── superpowers/plans/           # 实现计划
+│   └── i18n/                        # 12 种语言 README 与本地化图（en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id）
 ├── scripts/i18n-svg.php             # 多语言资源生成器（extract / build / verify）
 ├── scripts/pet.php                  # composer pet 入口：终端里召唤项目宠物
 ├── composer.json                    # 依赖与框架自动发现声明

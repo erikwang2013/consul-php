@@ -49,7 +49,6 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · Tanpa dependensi framework
 | **Integrasi ThinkPHP** | lihat **ThinkPHP** di bawah |
 | **Integrasi Yii2** | lihat **Yii2** di bawah |
 | **Integrasi Yii3** | lihat **Yii3** di bawah |
-| **Dokumen Desain** | [docs/superpowers/specs/2026-05-14-consul-php-design.md](../../superpowers/specs/2026-05-14-consul-php-design.md) |
 
 ---
 
@@ -113,8 +112,6 @@ consul-php/
 │   │   ├── features.svg             # Desain fitur
 │   │   └── lifecycle.svg            # Siklus hidup
 │   ├── i18n/                        # en · ja · ko · de · fr · es · pt · ru · ar · hi · bn · id
-│   ├── superpowers/specs/           # Dokumen desain
-│   ├── superpowers/plans/           # Rencana implementasi
 │   └── reports/                     # Laporan cakupan dan laporan pengujian
 ├── scripts/i18n-svg.php             # i18n build / verify
 ├── scripts/pet.php                  # Pintu masuk composer pet: panggil maskot proyek di terminal
