@@ -136,6 +136,30 @@ class RegistryTest extends TestCase
         ]);
     }
 
+    public function testRegisterWithHttpCheckAndDeregisterAfterCritical(): void
+    {
+        $this->agent->expects($this->once())
+            ->method('registerService')
+            ->with([
+                'Name'    => 'web',
+                'Address' => '10.0.0.2',
+                'Port'    => 80,
+                'Check'   => [
+                    'HTTP'                           => 'http://10.0.0.2:80/health',
+                    'Interval'                       => '10s',
+                    'DeregisterCriticalServiceAfter' => '1h',
+                ],
+            ]);
+
+        $this->registry->register('web', '10.0.0.2', 80, [
+            'check' => [
+                'http'                              => 'http://10.0.0.2:80/health',
+                'interval'                          => '10s',
+                'deregister_critical_service_after' => '1h',
+            ],
+        ]);
+    }
+
     public function testRegisterWithMeta(): void
     {
         $this->agent->expects($this->once())

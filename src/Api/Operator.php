@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Erikwang2013\Consul\Api;
 
+use Erikwang2013\Consul\Support\Boolean;
 use Erikwang2013\Consul\Transport\TransportInterface;
 use InvalidArgumentException;
 
@@ -82,6 +83,13 @@ class Operator
     public function keyring(string $method, array $options = []): array
     {
         $query = array_intersect_key($options, array_flip(['relay-factor', 'local-only']));
+        if (isset($query['local-only'])) {
+            if (Boolean::isTrue($query['local-only'])) {
+                $query['local-only'] = 'true';
+            } else {
+                unset($query['local-only']);
+            }
+        }
 
         if ($method === self::KEYRING_LIST) {
             return $this->transport->get('/v1/operator/keyring', $query);

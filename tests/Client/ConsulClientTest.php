@@ -109,4 +109,28 @@ class ConsulClientTest extends TestCase
         $this->expectException(ConsulException::class);
         $this->client->missing;
     }
+
+    public function testAllowInsecureStringFalseStillRejectsTokenOverPlainHttp(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new ConsulClient(
+            ['base_uri' => 'http://consul:8500', 'token' => 'acl-token', 'allow_insecure' => 'false'],
+            $this->httpClient,
+            $this->requestFactory,
+            $this->streamFactory
+        );
+    }
+
+    public function testAllowInsecureStringTrueAllowsTokenOverPlainHttp(): void
+    {
+        $client = new ConsulClient(
+            ['base_uri' => 'http://consul:8500', 'token' => 'acl-token', 'allow_insecure' => 'true'],
+            $this->httpClient,
+            $this->requestFactory,
+            $this->streamFactory
+        );
+
+        $this->assertInstanceOf(ConsulClient::class, $client);
+    }
 }

@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · aucune dépendance à un framework
 | **Comment l'utiliser** | `composer require erikwang2013/consul-php` : le paquet cœur ne dépend d'aucun framework, les adaptateurs sont intégrés et découverts automatiquement |
 | **Frameworks pris en charge** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API strictement identique, seule change la façon d'obtenir `$client` |
 | **Contrat de dépendances** | Uniquement des interfaces PSR (PSR-18/17/16/14/3) : client HTTP, cache, journalisation et distributeur d'événements sont interchangeables |
-| **Assurance qualité** | PHP 8.0 – 8.4 · 594 tests unitaires · PHPStan niveau 5 · PHP CS Fixer (PSR-12) |
+| **Assurance qualité** | PHP 8.0 – 8.4 · 615 tests unitaires · PHPStan niveau 5 · PHP CS Fixer (PSR-12) |
 
 ### Capacités clés
 
@@ -636,7 +636,7 @@ Clés acceptées par `config` :
 
 | Clé | Défaut | Description |
 |---|---|---|
-| `base_uri` | `http://127.0.0.1:8500` | le préfixe `http://` est ajouté automatiquement si le schéma manque (une valeur recopiée d'une variable d'environnement comme `127.0.0.1:8500` est donc utilisable telle quelle) |
+| `base_uri` | `http://127.0.0.1:8500` | le préfixe `http://` est ajouté automatiquement si le schéma manque (une valeur recopiée d'une variable d'environnement comme `127.0.0.1:8500` est donc utilisable telle quelle); seuls `http://` et `https://` sont acceptés |
 | `token` | — | Token ACL, injecté dans l'en-tête `X-Consul-Token` |
 | `cache.enable` / `cache.ttl` | `false` / aucun | s'appuie sur le cache PSR-16 injecté et s'applique à `Discovery::healthyInstances()` et `ConfigCenter::get()` (`cache.enable` n'est lu que par les adaptateurs de framework ; en construction manuelle, injecter un cache suffit) |
 | `timeout.connect` / `timeout.total` | `3.0` / `0` (illimité) | utilisés uniquement par le client cURL intégré. **Ne réglez pas `total` en dessous de `blockingWait`**, sinon le long polling sera systématiquement considéré comme expiré et rétrogradé |

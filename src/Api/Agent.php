@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Erikwang2013\Consul\Api;
 
+use Erikwang2013\Consul\Support\Boolean;
 use Erikwang2013\Consul\Transport\TransportInterface;
 
 class Agent
@@ -18,7 +19,9 @@ class Agent
     public function members(array $options = []): array
     {
         $query = [];
-        if (isset($options['wan'])) $query['wan'] = '1';
+        if (Boolean::isTrue($options['wan'] ?? false)) {
+            $query['wan'] = '1';
+        }
         return $this->transport->get('/v1/agent/members', $query);
     }
 

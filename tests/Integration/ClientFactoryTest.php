@@ -24,7 +24,9 @@ class ClientFactoryTest extends TestCase
     private function cacheOf(ConsulClient $client): ?CacheInterface
     {
         $property = new ReflectionProperty($client, 'cache');
-        $property->setAccessible(true);
+        if (\PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
 
         return $property->getValue($client);
     }
@@ -61,6 +63,16 @@ class ClientFactoryTest extends TestCase
     {
         $client = $this->create(
             ['base_uri' => 'http://consul:8500', 'cache' => ['enable' => false]],
+            new ArrayCache()
+        );
+
+        $this->assertNull($this->cacheOf($client));
+    }
+
+    public function testCacheIsIgnoredWhenEnableIsStringFalse(): void
+    {
+        $client = $this->create(
+            ['base_uri' => 'http://consul:8500', 'cache' => ['enable' => 'false']],
             new ArrayCache()
         );
 

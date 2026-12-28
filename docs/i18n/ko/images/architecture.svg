@@ -173,6 +173,6 @@
     <text class="bands" x="44" y="928">예외 체계: ConsulException → Client / Server / Request(401·403·404)</text>
     <text class="bands" x="500" y="928">PSR-16 캐시: get() / namespace() 자동 읽기·쓰기</text>
     <text class="bands" x="44" y="950">PSR-3 로그: NullLogger 대체</text>
-    <text class="bands" x="500" y="950">품질 보증: PHP 8.0–8.4 · PHPStan L5 · 309개 테스트</text>
+    <text class="bands" x="500" y="950">품질 보증: PHP 8.0–8.4 · PHPStan L5 · 615개 테스트</text>
   </g>
 </svg>

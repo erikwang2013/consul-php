@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · 프레임워크 의존성 제로
 | **사용 방법** | `composer require erikwang2013/consul-php`, 코어 패키지는 프레임워크 의존성이 없고 프레임워크 어댑터는 내장되어 자동으로 발견됩니다 |
 | **지원 프레임워크** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API는 완전히 동일하고 `$client`를 얻는 방식만 다릅니다 |
 | **의존성 규약** | PSR 인터페이스(PSR-18/17/16/14/3)에만 의존하며, HTTP 클라이언트·캐시·로그·이벤트 디스패처를 모두 교체할 수 있습니다 |
-| **품질 보증** | PHP 8.0 – 8.4 · 594개 단위 테스트 · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **품질 보증** | PHP 8.0 – 8.4 · 615개 단위 테스트 · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### 핵심 기능
 
@@ -632,7 +632,7 @@ $client = new ConsulClient(
 
 | 키 | 기본값 | 설명 |
 |---|---|---|
-| `base_uri` | `http://127.0.0.1:8500` | scheme이 없으면 자동으로 `http://` 를 붙입니다 (`127.0.0.1:8500` 처럼 환경 변수에서 그대로 복사해 온 표기도 바로 사용 가능)|
+| `base_uri` | `http://127.0.0.1:8500` | scheme이 없으면 자동으로 `http://` 를 붙입니다 (`127.0.0.1:8500` 처럼 환경 변수에서 그대로 복사해 온 표기도 바로 사용 가능); `http://` 와 `https://` 만 허용됩니다 |
 | `token` | — | ACL Token, `X-Consul-Token` 으로 주입됩니다 |
 | `cache.enable` / `cache.ttl` | `false` / 없음 | 주입한 PSR-16 캐시와 함께 동작하며 `Discovery::healthyInstances()` 와 `ConfigCenter::get()` 에 적용됩니다(`cache.enable` 은 프레임워크 어댑터만 읽습니다. 수동 생성 시에는 캐시를 주입하면 적용됩니다) |
 | `timeout.connect` / `timeout.total` | `3.0` / `0` (무제한) | 내장 cURL 클라이언트에서만 사용합니다. **`total` 을 `blockingWait` 보다 작게 설정하지 마세요**. 그렇지 않으면 롱 폴링이 반드시 타임아웃으로 판정되어 강등됩니다 |

@@ -101,4 +101,24 @@ class Psr18TransportBaseUriTest extends TestCase
 
         $this->transport('   ');
     }
+
+    public function testNonHttpSchemesAreRejected(): void
+    {
+        foreach (['file:///etc/passwd', 'gopher://consul.local:70/_x', 'ftp://consul.local'] as $uri) {
+            try {
+                $this->transport($uri);
+                $this->fail("base_uri {$uri} 应当被拒绝");
+            } catch (InvalidArgumentException $e) {
+                $this->assertStringContainsString('只支持 http/https', $e->getMessage());
+            }
+        }
+    }
+
+    public function testControlCharactersInBaseUriAreRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('控制字符');
+
+        $this->transport("http://consul.local\r\nX-Injected: 1");
+    }
 }

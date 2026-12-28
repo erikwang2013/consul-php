@@ -42,7 +42,9 @@ class Yii3ConsulClientFactoryTest extends TestCase
     private function propertyOf(object $object, string $name): mixed
     {
         $property = new ReflectionProperty($object, $name);
-        $property->setAccessible(true);
+        if (\PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
 
         return $property->getValue($object);
     }

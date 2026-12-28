@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · Tanpa dependensi framework
 | **Cara pakai** | `composer require erikwang2013/consul-php`; paket inti tanpa dependensi framework, adaptasi framework sudah menyatu dan ditemukan otomatis |
 | **Framework yang didukung** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API-nya identik, bedanya hanya cara memperoleh `$client` |
 | **Konvensi dependensi** | Hanya bergantung pada antarmuka PSR (PSR-18/17/16/14/3); klien HTTP, cache, log, dan event dispatcher semuanya bisa diganti |
-| **Jaminan kualitas** | PHP 8.0 – 8.4 · 594 unit test · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **Jaminan kualitas** | PHP 8.0 – 8.4 · 615 unit test · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### Kemampuan Inti
 
@@ -633,7 +633,7 @@ $client = new ConsulClient(
 
 | Kunci | Default | Keterangan |
 |---|---|---|
-| `base_uri` | `http://127.0.0.1:8500` | Skema `http://` ditambahkan otomatis bila tidak ada (penulisan seperti `127.0.0.1:8500` yang disalin dari variabel lingkungan bisa langsung dipakai) |
+| `base_uri` | `http://127.0.0.1:8500` | Skema `http://` ditambahkan otomatis bila tidak ada (penulisan seperti `127.0.0.1:8500` yang disalin dari variabel lingkungan bisa langsung dipakai); hanya menerima `http://` dan `https://` |
 | `token` | — | ACL Token, disuntikkan sebagai `X-Consul-Token` |
 | `cache.enable` / `cache.ttl` | `false` / tidak ada | Dipakai bersama cache PSR-16 yang disuntikkan; berlaku pada `Discovery::healthyInstances()` dan `ConfigCenter::get()` (`cache.enable` hanya dibaca oleh adapter framework; pada konstruksi manual cukup menyuntikkan cache) |
 | `timeout.connect` / `timeout.total` | `3.0` / `0` (tanpa batas) | Hanya dipakai klien cURL bawaan. **Jangan set `total` lebih kecil dari `blockingWait`**, kalau tidak long polling pasti dianggap timeout lalu fallback |

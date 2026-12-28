@@ -123,6 +123,13 @@ class CurlClientTest extends TestCase
         (new CurlClient(0.5, 1.0))->sendRequest(new Request('GET', 'http://127.0.0.1:1/v1/status/leader'));
     }
 
+    public function testNonHttpProtocolIsRejected(): void
+    {
+        $this->expectException(HttpClientException::class);
+
+        (new CurlClient())->sendRequest(new Request('GET', 'file:///etc/passwd'));
+    }
+
     /** 内置客户端 + 内置工厂走完整链路：ConsulClient → Transport → cURL → 本地服务器 */
     public function testConsulClientWorksWithOnlyBuiltInHttpLayer(): void
     {

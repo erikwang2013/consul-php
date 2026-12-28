@@ -136,7 +136,7 @@
     <circle cx="688" cy="794" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="798">Cobertura completa da Consul HTTP API v1</text>
     <circle cx="688" cy="816" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="820" style="font-size:11.8px">18 módulos de API + 3 wrappers de alto nível</text>
     <circle cx="688" cy="838" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="842" style="font-size:8.3px">Depende apenas de interfaces PSR, o cliente HTTP é substituível</text>
-    <circle cx="688" cy="860" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="864">594 testes unitários · PHPStan L5</text>
+    <circle cx="688" cy="860" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="864">615 testes unitários · PHPStan L5</text>
     <rect x="24" y="908" width="952" height="56" rx="16" fill="#131722" stroke="#262B3A"/>
     <text class="ct" x="44" y="942" style="font-size:11.4px">Uma API, seis frameworks</text>
     <text class="cl" x="200" y="942" style="font-size:8.7px">Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— pacote principal sem dependências, adaptadores de framework já incluídos, basta um composer require</text>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.5/phpunit.xsd"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          colors="true">
     <testsuites>
@@ -12,9 +12,9 @@
          依赖框架的适配器（Laravel/Hyperf/webman/ThinkPHP）在本测试环境里加载不了，
          按 0% 如实计入；ClientFactory、NativeService 等能测的部分按实际覆盖计入。
          要"可测子集"的口径时，再参照 phpstan.neon 的 excludePaths 自行排除。 -->
-    <coverage processUncoveredFiles="true">
+    <source>
         <include>
             <directory suffix=".php">src</directory>
         </include>
-    </coverage>
+    </source>
 </phpunit>

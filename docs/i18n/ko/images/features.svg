@@ -136,7 +136,7 @@
     <circle cx="688" cy="794" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="798">Consul HTTP API v1 완전 지원</text>
     <circle cx="688" cy="816" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="820">18개 API 모듈 + 3개 고수준 래퍼</text>
     <circle cx="688" cy="838" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="842" style="font-size:10.5px">PSR 인터페이스에만 의존, HTTP 클라이언트 교체 가능</text>
-    <circle cx="688" cy="860" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="864">309개 단위 테스트 · PHPStan L5</text>
+    <circle cx="688" cy="860" r="2.5" fill="#4CC9F0"/><text class="cl" x="700" y="864">615개 단위 테스트 · PHPStan L5</text>
     <rect x="24" y="908" width="952" height="56" rx="16" fill="#131722" stroke="#262B3A"/>
     <text class="ct" x="44" y="942" style="font-size:11.4px">하나의 API, 6개 프레임워크</text>
     <text class="cl" x="200" y="942" style="font-size:10.7px">Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— 코어 패키지 의존성 제로, 어댑터 내장, composer require 한 번이면 사용 가능</text>

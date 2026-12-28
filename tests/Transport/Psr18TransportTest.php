@@ -316,6 +316,20 @@ class Psr18TransportTest extends TestCase
         $this->assertInstanceOf(Psr18Transport::class, $transport);
     }
 
+    public function testTokenWithControlCharactersIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('控制字符');
+
+        new Psr18Transport(
+            $this->httpClient,
+            $this->requestFactory,
+            $this->streamFactory,
+            'https://consul.example.com:8501',
+            "test-token\r\nX-Injected: 1"
+        );
+    }
+
     public function testEmptyTokenDoesNotSetHeader(): void
     {
         $transport = new Psr18Transport(

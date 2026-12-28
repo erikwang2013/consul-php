@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · keine Framework-Abhängigkeiten
 | **Wie** | `composer require erikwang2013/consul-php` – Kernpaket ohne Framework-Abhängigkeiten, Framework-Adapter integriert und automatisch erkannt |
 | **Unterstützte Frameworks** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 — identische API, nur der Zugriff auf `$client` unterscheidet sich |
 | **Abhängigkeiten** | Nur PSR-Interfaces (PSR-18/17/16/14/3); HTTP-Client, Cache, Logging und EventDispatcher sind austauschbar |
-| **Qualitätssicherung** | PHP 8.0 – 8.4 · 594 Unit-Tests · PHPStan Level 5 · PHP CS Fixer (PSR-12) |
+| **Qualitätssicherung** | PHP 8.0 – 8.4 · 615 Unit-Tests · PHPStan Level 5 · PHP CS Fixer (PSR-12) |
 
 ### Kernfunktionen
 
@@ -634,7 +634,7 @@ Von `config` unterstützte Schlüssel:
 
 | Schlüssel | Standard | Beschreibung |
 |---|---|---|
-| `base_uri` | `http://127.0.0.1:8500` | ergänzt ein fehlendes Schema automatisch um `http://` (Angaben wie `127.0.0.1:8500` aus einer Umgebungsvariable funktionieren direkt) |
+| `base_uri` | `http://127.0.0.1:8500` | ergänzt ein fehlendes Schema automatisch um `http://` (Angaben wie `127.0.0.1:8500` aus einer Umgebungsvariable funktionieren direkt); nur `http://` und `https://` werden akzeptiert |
 | `token` | — | ACL-Token, wird als `X-Consul-Token` injiziert |
 | `cache.enable` / `cache.ttl` | `false` / keiner | wirkt zusammen mit dem injizierten PSR-16-Cache auf `Discovery::healthyInstances()` und `ConfigCenter::get()` (`cache.enable` wird nur von den Framework-Adaptern gelesen; bei manueller Konstruktion genügt das Injizieren eines Caches) |
 | `timeout.connect` / `timeout.total` | `3.0` / `0` (unbegrenzt) | gilt nur für den eingebauten cURL-Client. **`total` nicht kleiner als `blockingWait` setzen**, sonst läuft das Long-Polling zwangsläufig in einen Timeout und wird degradiert |
