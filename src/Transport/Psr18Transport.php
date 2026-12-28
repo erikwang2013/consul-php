@@ -100,7 +100,21 @@ class Psr18Transport implements TransportInterface
             throw new InvalidArgumentException("Consul base_uri 只支持 http/https：{$baseUri}");
         }
 
+        $parts = parse_url($baseUri);
+        if ($parts === false || ($parts['host'] ?? '') === '') {
+            throw new InvalidArgumentException("Consul base_uri 缺少合法的主机名：{$baseUri}");
+        }
+        if (strpbrk($baseUri, '?#') !== false) {
+            throw new InvalidArgumentException("Consul base_uri 不能包含查询串或片段：{$baseUri}");
+        }
+
         return rtrim($baseUri, '/');
+    }
+
+    /** 调试日志里去掉 URL 的 userinfo，避免 base_uri 里携带的 Basic 凭据落进日志。 */
+    private static function redactUserInfo(string $uri): string
+    {
+        return (string) preg_replace('#^([a-z][a-z0-9+.-]*://)[^/]*@#i', '$1***@', $uri);
     }
 
     public function get(string $path, array $query = []): array
@@ -201,7 +215,7 @@ class Psr18Transport implements TransportInterface
                     ->withHeader('Content-Type', $contentType);
             }
 
-            $this->logger->debug("Consul request: $method $uri");
+            $this->logger->debug('Consul request: ' . $method . ' ' . self::redactUserInfo($uri));
 
             try {
                 return $this->httpClient->sendRequest($request);
@@ -243,6 +257,9 @@ class Psr18Transport implements TransportInterface
             $parts = [];
             foreach ($query as $name => $items) {
                 foreach (is_array($items) ? $items : [$items] as $item) {
+                    if (!is_scalar($item) && $item !== null) {
+                        throw new InvalidArgumentException("Consul 查询参数 {$name} 的值只能是标量");
+                    }
                     $parts[] = rawurlencode((string) $name) . '=' . rawurlencode((string) $item);
                 }
             }

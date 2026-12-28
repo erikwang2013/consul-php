@@ -10,7 +10,7 @@ use InvalidArgumentException;
 
 class Catalog
 {
-    private const QUERY_OPTIONS = ['dc', 'ns', 'filter', 'index', 'wait', 'node_meta'];
+    private const QUERY_OPTIONS = ['dc', 'ns', 'partition', 'filter', 'index', 'wait', 'node_meta'];
 
     /** 开关型一致性参数：真值才发出，形态与 Health::getWithOptions() 保持一致 */
     private const CONSISTENCY_FLAGS = ['stale', 'consistent'];

@@ -285,4 +285,19 @@ class DiscoveryTest extends TestCase
         $discovery->watch('user-service', function () {
         });
     }
+
+    public function testCacheKeyHandlesNonUtf8Options(): void
+    {
+        $cache = new ArrayCache();
+        $discovery = new Discovery($this->health, $cache, 60);
+        $this->health->method('service')->willReturn([]);
+
+        $discovery->healthyInstances('svc', ['filter' => "\xB1"]);
+        $discovery->healthyInstances('svc', ['filter' => "\xB2"]);
+
+        $keys = $cache->keys();
+        $this->assertCount(2, $keys);
+        $this->assertNotSame($keys[0], $keys[1]);
+        $this->assertStringStartsWith('consul.discovery.svc.', $keys[0]);
+    }
 }

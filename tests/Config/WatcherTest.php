@@ -484,6 +484,52 @@ class WatcherTest extends TestCase
 
         $watcher->start();
     }
+
+    public function testAbsentPrefixPollsQuietlyUntilKeysAppearThenResumesBlocking(): void
+    {
+        $transport = $this->createMock(TransportInterface::class);
+        $logger = $this->createMock(LoggerInterface::class);
+        $watcher = (new NoSleepWatcher(new Kv($transport), 'app/', null, $logger))->setPollInterval(1);
+
+        $blockingCalls = 0;
+        $transport->method('getWithHeaders')->willReturnCallback(
+            function () use (&$blockingCalls, $watcher) {
+                $blockingCalls++;
+                if ($blockingCalls === 1) {
+                    throw new NotFoundException('app/'); // 前缀尚不存在
+                }
+                $watcher->stop();
+                return [
+                    'headers' => ['X-Consul-Index' => '10'],
+                    'body'    => [['Key' => 'app/x', 'Value' => base64_encode('v')]],
+                ];
+            }
+        );
+
+        $pollCalls = 0;
+        $transport->method('get')->willReturnCallback(
+            function () use (&$pollCalls) {
+                $pollCalls++;
+                if ($pollCalls <= 2) {
+                    throw new NotFoundException('app/'); // 仍为空前缀
+                }
+                return [['Key' => 'app/x', 'Value' => base64_encode('v')]];
+            }
+        );
+
+        $logger->expects($this->never())->method('warning');
+
+        $changes = [];
+        $watcher->onChange(function ($snap) use (&$changes) {
+            $changes[] = $snap;
+        });
+
+        $watcher->start();
+
+        $this->assertSame(2, $blockingCalls);   // 键出现并稳定 5 次后切回阻塞查询
+        $this->assertSame(7, $pollCalls);       // 2 次空前缀 + 5 次连续成功
+        $this->assertSame([['app/x' => 'v']], $changes);
+    }
 }
 
 /**

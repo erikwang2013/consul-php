@@ -16,6 +16,7 @@ use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\StreamInterface;
+use Psr\Log\LoggerInterface;
 
 class Psr18TransportTest extends TestCase
 {
@@ -438,5 +439,35 @@ class Psr18TransportTest extends TestCase
             $this->assertLessThanOrEqual(230, strlen($e->getMessage()));
             $this->assertStringContainsString('...', $e->getMessage());
         }
+    }
+
+    public function testDebugLogRedactsUserInfoCredentials(): void
+    {
+        $logger = $this->createMock(LoggerInterface::class);
+        $captured = null;
+        $logger->method('debug')->willReturnCallback(function ($message) use (&$captured): void {
+            $captured = $message;
+        });
+        $transport = new Psr18Transport(
+            $this->httpClient,
+            $this->requestFactory,
+            $this->streamFactory,
+            'http://alice:s3cret@consul.local:8500',
+            null,
+            $logger
+        );
+
+        $request = $this->createMock(RequestInterface::class);
+        $response = $this->createMock(ResponseInterface::class);
+        $response->method('getStatusCode')->willReturn(200);
+        $response->method('getBody')->willReturn($this->createStreamWithContent('[]'));
+        $this->requestFactory->method('createRequest')->willReturn($request);
+        $this->httpClient->method('sendRequest')->willReturn($response);
+
+        $transport->get('/v1/status/leader');
+
+        $this->assertIsString($captured);
+        $this->assertStringContainsString('http://***@consul.local:8500/v1/status/leader', $captured);
+        $this->assertStringNotContainsString('s3cret', $captured);
     }
 }

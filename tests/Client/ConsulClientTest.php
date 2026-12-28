@@ -133,4 +133,32 @@ class ConsulClientTest extends TestCase
 
         $this->assertInstanceOf(ConsulClient::class, $client);
     }
+
+    public function testCacheTtlNumericStringIsCastToInt(): void
+    {
+        $client = new ConsulClient(
+            ['base_uri' => 'http://consul:8500', 'cache' => ['ttl' => '120']],
+            $this->httpClient,
+            $this->requestFactory,
+            $this->streamFactory
+        );
+
+        $ttl = (function () {
+            return $this->cacheTtl;
+        })->call($client);
+        $this->assertSame(120, $ttl);
+    }
+
+    public function testCacheTtlNonNumericIsRejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('config.cache.ttl');
+
+        new ConsulClient(
+            ['base_uri' => 'http://consul:8500', 'cache' => ['ttl' => 'soon']],
+            $this->httpClient,
+            $this->requestFactory,
+            $this->streamFactory
+        );
+    }
 }

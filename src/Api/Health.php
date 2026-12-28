@@ -9,7 +9,7 @@ use Erikwang2013\Consul\Transport\TransportInterface;
 
 class Health
 {
-    private const QUERY_OPTIONS = ['dc', 'ns', 'filter', 'index', 'wait', 'passing', 'near', 'node_meta'];
+    private const QUERY_OPTIONS = ['dc', 'ns', 'partition', 'filter', 'index', 'wait', 'passing', 'near', 'node_meta'];
 
     /** 开关型一致性参数：真值才发出，形态与 Snapshot::save() 保持一致 */
     private const CONSISTENCY_FLAGS = ['stale', 'consistent'];

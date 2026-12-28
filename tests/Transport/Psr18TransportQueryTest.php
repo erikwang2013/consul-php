@@ -76,4 +76,12 @@ class Psr18TransportQueryTest extends TestCase
 
         $this->assertSame('http://consul.local:8500/v1/kv/app?node-meta=env%3Dprod%201', $this->uris[0]);
     }
+
+    public function testNestedArrayValueIsRejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('只能是标量');
+
+        $this->transport()->get('/v1/health/node/node1', ['node-meta' => [['nested']]]);
+    }
 }

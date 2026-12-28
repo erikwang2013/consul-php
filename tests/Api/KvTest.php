@@ -297,4 +297,27 @@ class KvTest extends TestCase
 
         $this->assertNull($this->kv->get('app', ['stale' => 'false']));
     }
+
+    public function testGetRawOptionFalseDoesNotRequestRaw(): void
+    {
+        $this->transport->expects($this->never())->method('getRaw');
+        $this->transport->method('get')
+            ->with('/v1/kv/key', [])
+            ->willReturn([['Key' => 'key']]);
+
+        $this->assertSame('key', $this->kv->get('key', ['raw' => 'false'])['Key']);
+    }
+
+    public function testDecodeValueToleratesNonStringValue(): void
+    {
+        $this->assertSame('', $this->kv->decodeValue(['Value' => ['not', 'string']]));
+        $this->assertSame('', $this->kv->decodeValue(['Value' => 123]));
+    }
+
+    public function testGetReturnsNullForUnexpectedResponseShape(): void
+    {
+        $this->transport->method('get')->willReturn(['error' => 'unexpected']);
+
+        $this->assertNull($this->kv->get('key'));
+    }
 }

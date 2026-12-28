@@ -41,6 +41,9 @@ final class Uri implements UriInterface
             $this->userInfo .= ':' . $parts['pass'];
         }
         $this->host = strtolower($parts['host'] ?? '');
+        if (isset($parts['port']) && $parts['port'] < 1) {
+            throw new InvalidArgumentException("非法的端口：{$parts['port']}");
+        }
         $this->port = $parts['port'] ?? null;
         $this->path = $parts['path'] ?? '';
         $this->query = $parts['query'] ?? '';
@@ -129,6 +132,10 @@ final class Uri implements UriInterface
 
     public function withPort(?int $port): UriInterface
     {
+        if ($port !== null && ($port < 1 || $port > 65535)) {
+            throw new InvalidArgumentException("非法的端口：{$port}");
+        }
+
         $clone = clone $this;
         $clone->port = $port;
 
