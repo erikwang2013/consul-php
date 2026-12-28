@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · zero framework dependencies
 | **How to use** | `composer require erikwang2013/consul-php` — zero framework dependencies in the core package, framework adapters built in and auto-discovered |
 | **Supported frameworks** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— identical API, only the way you obtain `$client` differs |
 | **Dependencies** | Only PSR interfaces (PSR-18/17/16/14/3); the HTTP client, cache, logger and event dispatcher are all replaceable |
-| **Quality** | PHP 8.0 – 8.4 · 615 unit tests · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **Quality** | PHP 8.0 – 8.4 · 634 unit tests · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### Key features
 

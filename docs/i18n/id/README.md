@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · Tanpa dependensi framework
 | **Cara pakai** | `composer require erikwang2013/consul-php`; paket inti tanpa dependensi framework, adaptasi framework sudah menyatu dan ditemukan otomatis |
 | **Framework yang didukung** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API-nya identik, bedanya hanya cara memperoleh `$client` |
 | **Konvensi dependensi** | Hanya bergantung pada antarmuka PSR (PSR-18/17/16/14/3); klien HTTP, cache, log, dan event dispatcher semuanya bisa diganti |
-| **Jaminan kualitas** | PHP 8.0 – 8.4 · 615 unit test · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **Jaminan kualitas** | PHP 8.0 – 8.4 · 634 unit test · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### Kemampuan Inti
 

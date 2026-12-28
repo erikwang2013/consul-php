@@ -23,7 +23,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · 零框架依赖
 | **怎么用** | `composer require erikwang2013/consul-php`，核心包零框架依赖，框架适配内置并自动发现 |
 | **支持框架** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API 完全一致，只差获取 `$client` 的方式 |
 | **依赖约定** | 只依赖 PSR 接口（PSR-18/17/16/14/3），HTTP 客户端、缓存、日志、事件分发器均可替换 |
-| **质量保障** | PHP 8.0 – 8.4 · 615 项单元测试 · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **质量保障** | PHP 8.0 – 8.4 · 634 项单元测试 · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### 核心能力
 

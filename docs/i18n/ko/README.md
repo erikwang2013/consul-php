@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · 프레임워크 의존성 제로
 | **사용 방법** | `composer require erikwang2013/consul-php`, 코어 패키지는 프레임워크 의존성이 없고 프레임워크 어댑터는 내장되어 자동으로 발견됩니다 |
 | **지원 프레임워크** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API는 완전히 동일하고 `$client`를 얻는 방식만 다릅니다 |
 | **의존성 규약** | PSR 인터페이스(PSR-18/17/16/14/3)에만 의존하며, HTTP 클라이언트·캐시·로그·이벤트 디스패처를 모두 교체할 수 있습니다 |
-| **품질 보증** | PHP 8.0 – 8.4 · 615개 단위 테스트 · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **품질 보증** | PHP 8.0 – 8.4 · 634개 단위 테스트 · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### 핵심 기능
 
