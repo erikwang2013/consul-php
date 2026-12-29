@@ -140,6 +140,6 @@
     <rect x="24" y="908" width="952" height="56" rx="16" fill="#131722" stroke="#262B3A"/>
     <text class="ct" x="44" y="942" style="font-size:9.8px">Une seule API, six frameworks</text>
     <text class="cl" x="200" y="942" style="font-size:9.8px">Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— paquet cœur sans dépendance, adaptateurs intégrés, un seul composer require suffit</text>
-    <text class="capi" x="956" y="942" text-anchor="end">PHP 8.0 – 8.4</text>
+    <text class="capi" x="956" y="942" text-anchor="end">PHP 8.0 – 8.6</text>
   </g>
 </svg>

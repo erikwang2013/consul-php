@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · フレームワーク非依存
 | **使い方** | `composer require erikwang2013/consul-php`。コアパッケージはフレームワーク非依存で、フレームワークアダプタは内蔵かつ自動検出されます |
 | **対応フレームワーク** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API は完全に同一で、違うのは `$client` の取得方法だけです |
 | **依存の方針** | PSR インターフェース（PSR-18/17/16/14/3）のみに依存。HTTP クライアント、キャッシュ、ログ、イベントディスパッチャはすべて差し替え可能です |
-| **品質保証** | PHP 8.0 – 8.4 · 634 件のユニットテスト · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **品質保証** | PHP 8.0 – 8.6 · 634 件のユニットテスト · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### 主な機能
 
@@ -531,6 +531,8 @@ $services = app('consul')->catalog->services();
 function consul() { return app('consul'); }
 ```
 
+- **検証済み**：クリーンな ThinkPHP 8.1 アプリで、`ConsulService` を `app/service.php` に登録して検証——`php think service:discover` は正常終了し、コンテナ結合 `app('consul')` が利用可能。本パッケージはグローバルヘルパー関数を定義しないため、ThinkPHP の `app()` / `env()` / `config()` と競合しない
+
 ### Yii2
 
 Yii には composer の自動検出機構がないため、Yii が拡張向けに用意した導入機構で接続します。アプリケーション設定の `bootstrap` 配列に 1 行追加すれば、`Yii::$app->consul` が使えます（クライアントは遅延生成され、1 回だけ構築されます）。
@@ -776,7 +778,7 @@ echo Pet::art(false);                 // 強制的にプレーンテキスト
 
 ## 動作要件
 
-- PHP 8.0+
+- PHP 8.0+（CI は 8.0 – 8.6 をカバー、PHP 8.5 / 8.6 で検証済み）
 - Composer
 - PSR-18 HTTP Client の実装 —— 未注入かつ未インストールの場合は、内蔵 cURL クライアントを自動的に使用（curl 拡張が必要）
 - [任意] PSR-16 キャッシュ — `Discovery::healthyInstances()` / `ConfigCenter::get()` を自動でキャッシュ

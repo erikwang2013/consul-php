@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · keine Framework-Abhängigkeiten
 | **Wie** | `composer require erikwang2013/consul-php` – Kernpaket ohne Framework-Abhängigkeiten, Framework-Adapter integriert und automatisch erkannt |
 | **Unterstützte Frameworks** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 — identische API, nur der Zugriff auf `$client` unterscheidet sich |
 | **Abhängigkeiten** | Nur PSR-Interfaces (PSR-18/17/16/14/3); HTTP-Client, Cache, Logging und EventDispatcher sind austauschbar |
-| **Qualitätssicherung** | PHP 8.0 – 8.4 · 634 Unit-Tests · PHPStan Level 5 · PHP CS Fixer (PSR-12) |
+| **Qualitätssicherung** | PHP 8.0 – 8.6 · 634 Unit-Tests · PHPStan Level 5 · PHP CS Fixer (PSR-12) |
 
 ### Kernfunktionen
 
@@ -531,6 +531,8 @@ $services = app('consul')->catalog->services();
 function consul() { return app('consul'); }
 ```
 
+- **Verifiziert**: in einer frischen ThinkPHP-8.1-App getestet — nach Registrierung von `ConsulService` in `app/service.php` endet `php think service:discover` mit 0 und die Container-Bindung `app('consul')` funktioniert; dieses Paket definiert keine globalen Hilfsfunktionen und kollidiert daher nicht mit `app()` / `env()` / `config()` von ThinkPHP
+
 ### Yii2
 
 Yii kennt keinen composer-Auto-Discovery-Mechanismus; der Anschluss läuft über den offiziellen Bootstrap-Mechanismus, den Yii für Erweiterungen bereithält: eine Zeile im `bootstrap`-Array der Anwendungskonfiguration, und `Yii::$app->consul` steht bereit (der Client wird lazy geladen und nur einmal konstruiert).
@@ -778,7 +780,7 @@ Das Design entspricht [pet.svg](./images/pet.svg): Antenne = Health-Check-Heartb
 
 ## Mindestanforderungen
 
-- PHP 8.0+
+- PHP 8.0+ (CI deckt 8.0 – 8.6 ab, auf PHP 8.5 / 8.6 getestet)
 - Composer
 - PSR-18 HTTP Client-Implementierung — ohne Injektion und ohne installierte Implementierung wird automatisch der eingebaute cURL-Client verwendet (erfordert die curl-Erweiterung)
 - [optional] PSR-16-Cache — `Discovery::healthyInstances()` / `ConfigCenter::get()` cachen automatisch

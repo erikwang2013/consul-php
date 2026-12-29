@@ -173,6 +173,6 @@
     <text class="bands" x="44" y="928">এক্সেপশন সিস্টেম: ConsulException → Client / Server / Request(401·403·404)</text>
     <text class="bands" x="500" y="928">PSR-16 ক্যাশ: get() / namespace() স্বয়ংক্রিয় পড়া-লেখা</text>
     <text class="bands" x="44" y="950">PSR-3 লগ: NullLogger ফলব্যাক</text>
-    <text class="bands" x="500" y="950">কোয়ালিটি অ্যাসুরেন্স: PHP 8.0–8.4 · PHPStan L5 · 634টি টেস্ট</text>
+    <text class="bands" x="500" y="950">কোয়ালিটি অ্যাসুরেন্স: PHP 8.0–8.6 · PHPStan L5 · 634টি টেস্ট</text>
   </g>
 </svg>

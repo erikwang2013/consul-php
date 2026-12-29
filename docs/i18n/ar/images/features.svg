@@ -140,6 +140,6 @@
     <rect x="24" y="908" width="952" height="56" rx="16" fill="#131722" stroke="#262B3A"/>
     <text class="ct" x="956" y="942" style="font-size:12.3px" text-anchor="end">واجهة API واحدة، وستة أطر</text>
     <text class="cl" x="800" y="942" style="font-size:10.1px" text-anchor="end">Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— الحزمة الأساسية بلا اعتماديات، ودعم الأطر مدمج، ويكفي أمر composer require واحد</text>
-    <text class="capi" x="44" y="942" text-anchor="start">PHP 8.0 – 8.4</text>
+    <text class="capi" x="44" y="942" text-anchor="start">PHP 8.0 – 8.6</text>
   </g>
 </svg>

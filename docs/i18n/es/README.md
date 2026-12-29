@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · Sin dependencias de frameworks
 | **Cómo se usa** | `composer require erikwang2013/consul-php`; el paquete principal no tiene dependencias de frameworks y los adaptadores vienen incluidos y se autodescubren |
 | **Frameworks compatibles** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 — la API es idéntica, solo cambia cómo se obtiene `$client` |
 | **Contrato de dependencias** | Solo depende de interfaces PSR (PSR-18/17/16/14/3); el cliente HTTP, la caché, los logs y el despachador de eventos son reemplazables |
-| **Garantía de calidad** | PHP 8.0 – 8.4 · 634 pruebas unitarias · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **Garantía de calidad** | PHP 8.0 – 8.6 · 634 pruebas unitarias · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### Capacidades principales
 
@@ -531,6 +531,8 @@ $services = app('consul')->catalog->services();
 function consul() { return app('consul'); }
 ```
 
+- **Verificado**: probado en una aplicación ThinkPHP 8.1 limpia — al registrar `ConsulService` en `app/service.php`, `php think service:discover` termina con código 0 y el enlace `app('consul')` funciona; este paquete no define funciones auxiliares globales, por lo que no choca con `app()` / `env()` / `config()` de ThinkPHP
+
 ### Yii2
 
 Yii no tiene mecanismo de autodescubrimiento de composer, así que se integra con el mecanismo de arranque que Yii ofrece a las extensiones: añada una línea al array `bootstrap` de la configuración de la aplicación y tendrá `Yii::$app->consul` (el cliente se carga de forma diferida y solo se construye una vez).
@@ -777,7 +779,7 @@ El diseño es consistente con [pet.svg](./images/pet.svg): la antena = el latido
 
 ## Requisitos mínimos
 
-- PHP 8.0+
+- PHP 8.0+ (CI cubre 8.0 – 8.6; probado en PHP 8.5 / 8.6)
 - Composer
 - Implementación de PSR-18 HTTP Client; si no se inyecta ni se instala, se recurre automáticamente al cliente cURL integrado (requiere la extensión curl)
 - [opcional] Caché PSR-16 — `Discovery::healthyInstances()` / `ConfigCenter::get()` la aprovechan automáticamente

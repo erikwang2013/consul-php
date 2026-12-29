@@ -18,6 +18,13 @@
 
 ---
 
+## 兼容性
+
+- PHP 8.0 – 8.6：CI 矩阵覆盖 8.0 / 8.1 / 8.2 / 8.3 / 8.4 / 8.5 / 8.6；已在 PHP 8.5.6 与 PHP 8.6.1 实测 634 项单元测试
+- ThinkPHP 8：按 [ThinkPHP 集成](../README.md#thinkphp) 手动注册后，`php think service:discover` 与 `app('consul')` 容器绑定已在干净的 ThinkPHP 8.1 应用验证；本包不定义全局助手函数，不与 ThinkPHP 冲突
+
+---
+
 ## 多语言（i18n）
 
 README 已翻译为 12 种语言，每份含本地化的四张设计图（`docs/i18n/<lang>/images/`）：
