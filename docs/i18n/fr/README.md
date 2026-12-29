@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · aucune dépendance à un framework
 | **Comment l'utiliser** | `composer require erikwang2013/consul-php` : le paquet cœur ne dépend d'aucun framework, les adaptateurs sont intégrés et découverts automatiquement |
 | **Frameworks pris en charge** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API strictement identique, seule change la façon d'obtenir `$client` |
 | **Contrat de dépendances** | Uniquement des interfaces PSR (PSR-18/17/16/14/3) : client HTTP, cache, journalisation et distributeur d'événements sont interchangeables |
-| **Assurance qualité** | PHP 8.0 – 8.4 · 634 tests unitaires · PHPStan niveau 5 · PHP CS Fixer (PSR-12) |
+| **Assurance qualité** | PHP 8.0 – 8.6 · 634 tests unitaires · PHPStan niveau 5 · PHP CS Fixer (PSR-12) |
 
 ### Capacités clés
 
@@ -533,6 +533,8 @@ $services = app('consul')->catalog->services();
 function consul() { return app('consul'); }
 ```
 
+- **Vérifié** : testé dans une application ThinkPHP 8.1 vierge — après enregistrement de `ConsulService` dans `app/service.php`, `php think service:discover` se termine normalement et la liaison `app('consul')` fonctionne ; ce paquet ne définit aucune fonction d'aide globale et n'entre donc pas en conflit avec `app()` / `env()` / `config()` de ThinkPHP
+
 ### Yii2
 
 Yii ne dispose d'aucun mécanisme de découverte automatique par composer : on passe par le mécanisme d'amorçage que Yii réserve officiellement aux extensions — une ligne dans le tableau `bootstrap` de la configuration d'application, et `Yii::$app->consul` existe (le client est chargé à la demande, et construit une seule fois).
@@ -780,7 +782,7 @@ Le design est cohérent avec [pet.svg](./images/pet.svg) : les antennes = le hea
 
 ## Prérequis minimaux
 
-- PHP 8.0+
+- PHP 8.0+ (CI couvre 8.0 – 8.6, testé sur PHP 8.5 / 8.6)
 - Composer
 - une implémentation de client HTTP PSR-18 —— en l'absence d'injection et d'installation, repli automatique sur le client cURL intégré (extension curl requise)
 - [optionnel] cache PSR-16 — mise en cache automatique par `Discovery::healthyInstances()` / `ConfigCenter::get()`

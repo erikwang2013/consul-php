@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · sem dependências de framework
 | **Como usar** | `composer require erikwang2013/consul-php`: o pacote principal não depende de framework e os adaptadores vêm incluídos e são descobertos automaticamente |
 | **Frameworks suportados** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API idêntica, só muda como obter o `$client` |
 | **Convenção de dependências** | Depende apenas de interfaces PSR (PSR-18/17/16/14/3); cliente HTTP, cache, log e event dispatcher são substituíveis |
-| **Garantia de qualidade** | PHP 8.0 – 8.4 · 634 testes unitários · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **Garantia de qualidade** | PHP 8.0 – 8.6 · 634 testes unitários · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### Recursos principais
 
@@ -531,6 +531,8 @@ $services = app('consul')->catalog->services();
 function consul() { return app('consul'); }
 ```
 
+- **Verificado**: testado em uma aplicação ThinkPHP 8.1 limpa — ao registrar `ConsulService` em `app/service.php`, `php think service:discover` termina com código 0 e a ligação `app('consul')` funciona; este pacote não define funções auxiliares globais, sem conflito com `app()` / `env()` / `config()` do ThinkPHP
+
 ### Yii2
 
 O Yii não tem descoberta automática via composer, então a integração usa o mecanismo oficial do Yii para extensões: basta uma linha no array `bootstrap` da configuração e você tem `Yii::$app->consul` (o cliente é criado sob demanda, uma única vez).
@@ -777,7 +779,7 @@ A caracterização segue o [pet.svg](./images/pet.svg): antena = heartbeat da ve
 
 ## Requisitos mínimos
 
-- PHP 8.0+
+- PHP 8.0+ (CI cobre 8.0 – 8.6; testado em PHP 8.5 / 8.6)
 - Composer
 - Implementação de PSR-18 HTTP Client — quando não injetada e não instalada, há fallback automático para o cliente cURL embutido (requer a extensão curl)
 - [Opcional] Cache PSR-16 — cache automático em `Discovery::healthyInstances()` / `ConfigCenter::get()`

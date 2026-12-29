@@ -23,7 +23,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · 零框架依赖
 | **怎么用** | `composer require erikwang2013/consul-php`，核心包零框架依赖，框架适配内置并自动发现 |
 | **支持框架** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API 完全一致，只差获取 `$client` 的方式 |
 | **依赖约定** | 只依赖 PSR 接口（PSR-18/17/16/14/3），HTTP 客户端、缓存、日志、事件分发器均可替换 |
-| **质量保障** | PHP 8.0 – 8.4 · 634 项单元测试 · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **质量保障** | PHP 8.0 – 8.6 · 634 项单元测试 · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### 核心能力
 
@@ -532,6 +532,8 @@ $services = app('consul')->catalog->services();
 function consul() { return app('consul'); }
 ```
 
+- **验证说明**：已在干净的 ThinkPHP 8.1 应用验证——将 `ConsulService` 注册到 `app/service.php` 后 `php think service:discover` 正常退出，容器绑定 `app('consul')` 可用；本包不定义全局助手函数，不会与 ThinkPHP 的 `app()` / `env()` / `config()` 冲突
+
 ### Yii2
 
 Yii 没有 composer 自动发现机制，用 Yii 官方给扩展准备的引导机制接入：应用配置的 `bootstrap` 数组加一行，就有了 `Yii::$app->consul`（客户端懒加载，只构造一次）。
@@ -802,7 +804,7 @@ SVG / PNG）**不是开源资产**，版权归作者所有。未经书面许可�
 
 ## 最低要求
 
-- PHP 8.0+
+- PHP 8.0+（CI 覆盖 8.0 – 8.6，已在 PHP 8.5 / 8.6 实测）
 - Composer
 - PSR-18 HTTP Client 实现 —— 未注入且未安装时自动使用内置 cURL 客户端（需 curl 扩展）
 - [可选] PSR-16 缓存 — `Discovery::healthyInstances()` / `ConfigCenter::get()` 自动缓存

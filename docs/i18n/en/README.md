@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · zero framework dependencies
 | **How to use** | `composer require erikwang2013/consul-php` — zero framework dependencies in the core package, framework adapters built in and auto-discovered |
 | **Supported frameworks** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— identical API, only the way you obtain `$client` differs |
 | **Dependencies** | Only PSR interfaces (PSR-18/17/16/14/3); the HTTP client, cache, logger and event dispatcher are all replaceable |
-| **Quality** | PHP 8.0 – 8.4 · 634 unit tests · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **Quality** | PHP 8.0 – 8.6 · 634 unit tests · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### Key features
 
@@ -531,6 +531,8 @@ $services = app('consul')->catalog->services();
 function consul() { return app('consul'); }
 ```
 
+- **Verification**: tested in a clean ThinkPHP 8.1 app — registering `ConsulService` in `app/service.php` lets `php think service:discover` exit 0 and the container binding `app('consul')` resolve; the package defines no global helper functions, so it cannot collide with ThinkPHP's `app()` / `env()` / `config()` helpers
+
 ### Yii2
 
 Yii has no composer auto-discovery, so it hooks in through the bootstrap mechanism Yii provides for extensions: add one line to your application config's `bootstrap` array and you get `Yii::$app->consul` (the client is lazy-loaded and constructed only once).
@@ -778,7 +780,7 @@ The design matches [pet.svg](./images/pet.svg): the antenna is the health check 
 
 ## Requirements
 
-- PHP 8.0+
+- PHP 8.0+ (CI covers 8.0 – 8.6; tested on PHP 8.5 / 8.6)
 - Composer
 - PSR-18 HTTP Client implementation — falls back to the built-in cURL client when nothing is injected or installed (requires the curl extension)
 - [optional] PSR-16 cache — `Discovery::healthyInstances()` / `ConfigCenter::get()` are cached automatically

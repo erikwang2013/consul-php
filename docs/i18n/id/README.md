@@ -21,7 +21,7 @@ PHP 8.0+ · PSR-18/PSR-3/PSR-14/PSR-16 · Tanpa dependensi framework
 | **Cara pakai** | `composer require erikwang2013/consul-php`; paket inti tanpa dependensi framework, adaptasi framework sudah menyatu dan ditemukan otomatis |
 | **Framework yang didukung** | Laravel · Hyperf · webman · ThinkPHP · Yii2 · Yii3 —— API-nya identik, bedanya hanya cara memperoleh `$client` |
 | **Konvensi dependensi** | Hanya bergantung pada antarmuka PSR (PSR-18/17/16/14/3); klien HTTP, cache, log, dan event dispatcher semuanya bisa diganti |
-| **Jaminan kualitas** | PHP 8.0 – 8.4 · 634 unit test · PHPStan level 5 · PHP CS Fixer (PSR-12) |
+| **Jaminan kualitas** | PHP 8.0 – 8.6 · 634 unit test · PHPStan level 5 · PHP CS Fixer (PSR-12) |
 
 ### Kemampuan Inti
 
@@ -531,6 +531,8 @@ $services = app('consul')->catalog->services();
 function consul() { return app('consul'); }
 ```
 
+- **Terverifikasi**: diuji di aplikasi ThinkPHP 8.1 bersih — setelah mendaftarkan `ConsulService` di `app/service.php`, `php think service:discover` selesai dengan kode 0 dan binding `app('consul')` berfungsi; paket ini tidak mendefinisikan fungsi helper global, sehingga tidak bentrok dengan `app()` / `env()` / `config()` milik ThinkPHP
+
 ### Yii2
 
 Yii tidak punya mekanisme auto-discovery composer, jadi pakai mekanisme panduan yang disediakan resmi oleh Yii untuk ekstensi: tambahkan satu baris ke array `bootstrap` di konfigurasi aplikasi, dan `Yii::$app->consul` pun tersedia (klien dimuat malas, hanya dikonstruksi sekali).
@@ -777,7 +779,7 @@ Desainnya konsisten dengan [pet.svg](./images/pet.svg): antena = heartbeat healt
 
 ## Persyaratan Minimum
 
-- PHP 8.0+
+- PHP 8.0+ (CI mencakup 8.0 – 8.6; diuji pada PHP 8.5 / 8.6)
 - Composer
 - Implementasi PSR-18 HTTP Client — otomatis fallback ke klien cURL bawaan bila tidak disuntikkan atau tidak terpasang (memerlukan ekstensi curl)
 - [Opsional] Cache PSR-16 — `Discovery::healthyInstances()` / `ConfigCenter::get()` otomatis memakai cache
